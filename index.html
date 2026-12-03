@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glaze &amp; Gloss by Pooja | Home Nail Studio in Mellieħa, Malta</title>
+  <meta name="description" content="Private home nail studio by Puja Gyaba Lama in Mellieħa, Malta. Gel polish manicures, fibre-base strengthening gel manicures, French tips, and accent nail art by appointment only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-wordmark" aria-label="Glaze and Gloss by Pooja home">
+        <span class="brand-main">Glaze &amp; Gloss</span>
+        <span class="brand-sub">by Pooja</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#lookbook">Lookbook</a>
+        <a href="#films">Films</a>
+        <a href="#menu">Service prices</a>
+        <a href="./care.html">Aftercare</a>
+        <a href="#booking" class="nav-book-link">Book now</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="menu-toggle-line"></span>
+        <span class="menu-toggle-line"></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#films">Campaign films</a>
+      <a href="#menu">Service prices</a>
+      <a href="#studio">The studio</a>
+      <a href="./care.html">Aftercare &amp; policies</a>
+      <a href="#booking">Book an appointment</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Full-Bleed Editorial Hero -->
+    <section class="hero" id="top" aria-label="Glaze and Gloss by Pooja">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="./assets/images/hero-gloss.jpg"
+          alt=""
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+        >
+      </div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <h1 class="hero-title">Glaze &amp; Gloss</h1>
+        <p class="hero-copy">
+          Gel polish manicures, fibre-base strengthening sets, and hand-painted accent art by Pooja in a private Mellieħa home studio.
+        </p>
+        <div class="hero-action">
+          <a href="#booking" class="btn-primary">Book an appointment</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Signature Lookbook (Obsidian Stage) -->
+    <section class="section section-dark" id="lookbook" aria-labelledby="lookbook-heading">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <h2 id="lookbook-heading">Signature sets crafted to hold their mirror gloss</h2>
+          <p class="section-intro">
+            From clean natural gel polish and fibre-base reinforcement to statement accent art, every manicure is finished with meticulous cuticle prep and high-shine top coat.
+          </p>
+        </div>
+
+        <div class="segmented-tabs" role="tablist" aria-label="Filter lookbook by nail style">
+          <button type="button" role="tab" aria-selected="true" class="tab-item is-active" data-filter="all">All work</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-item" data-filter="natural">Gel &amp; fibre base</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-item" data-filter="art">Accent &amp; editorial art</button>
+        </div>
+
+        <div class="lookbook-grid" id="lookbook-grid">
+          <article class="look-item" data-category="natural" data-look-id="pearl-fibre">
+            <button type="button" class="look-trigger" data-open-lightbox="pearl-fibre" aria-label="Inspect Pearl Glaze Strengthening Gel set">
+              <div class="look-frame">
+                <img
+                  src="./assets/images/look-biab-chrome.jpg"
+                  alt="Strengthening fibre-base gel manicure on natural almond nails with luminous sheer porcelain shine"
+                  width="960"
+                  height="1280"
+                  loading="lazy"
+                >
+              </div>
+              <div class="look-meta">
+                <h3>Pearl Glaze Fibre Base</h3>
+                <p>Strengthening fibre-base gel manicure with crisp cuticle prep and luminous sheer porcelain colour on natural nails.</p>
+                <span class="look-price">Strengthening gel manicure: €21 launch / €25 regular</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="look-item look-item-offset" data-category="art" data-look-id="playing-cards">
+            <button type="button" class="look-trigger" data-open-lightbox="playing-cards" aria-label="Inspect Playing Card Monochrome set">
+              <div class="look-frame">
+                <img
+                  src="./assets/images/look-playing-cards.jpg"
+                  alt="Manicure with hand-painted black spades, crimson heart, and monochrome pinstripes over porcelain white"
+                  width="960"
+                  height="1280"
+                  loading="lazy"
+                >
+              </div>
+              <div class="look-meta">
+                <h3>Playing Card Monochrome</h3>
+                <p>Hand-painted glossy spades, crimson heart accents, and fine black pinstripes layered over milky white gel.</p>
+                <span class="look-price">Strengthening gel (€21 launch) + Simple accent art (+€3)</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="look-item" data-category="art" data-look-id="aquarium-goldfish">
+            <button type="button" class="look-trigger" data-open-lightbox="aquarium-goldfish" aria-label="Inspect Aquarium Goldfish Glass set">
+              <div class="look-frame">
+                <img
+                  src="./assets/images/look-aquarium-goldfish.jpg"
+                  alt="Translucent glossy gel nails featuring miniature hand-painted orange goldfish and shimmer accents"
+                  width="960"
+                  height="1280"
+                  loading="lazy"
+                >
+              </div>
+              <div class="look-meta">
+                <h3>Aquarium Goldfish Art</h3>
+                <p>Translucent glass-gloss manicure showcasing delicate miniature goldfish accents and subtle iridescent shimmer.</p>
+                <span class="look-price">Strengthening gel (€21 launch) + Accent art (+€3)</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="look-item look-item-offset" data-category="art" data-look-id="amber-obsidian">
+            <button type="button" class="look-trigger" data-open-lightbox="amber-obsidian" aria-label="Inspect Amber Obsidian Swirl set">
+              <div class="look-frame">
+                <img
+                  src="./assets/images/look-amber-sculpture.jpg"
+                  alt="Glossy translucent burnt amber gel manicure accented with fine jet-black swirl linework"
+                  width="960"
+                  height="1280"
+                  loading="lazy"
+                >
+              </div>
+              <div class="look-meta">
+                <h3>Amber Obsidian Swirl</h3>
+                <p>Rich burnt-amber glossy gel colour traced with delicate jet-black swirl linework and mirror top coat.</p>
+                <span class="look-price">Gel polish manicure (€16 launch) + Simple accent art (+€3)</span>
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2B: Campaign Films & Social Reels -->
+    <section class="section section-stone" id="films" aria-labelledby="films-heading">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <h2 id="films-heading">See the gloss and movement in real light</h2>
+          <p class="section-intro">
+            Five original Glaze &amp; Gloss campaign edits and reels showcasing Pooja's nail art, chrome shine, and studio identity. Tap any film to play with sound.
+          </p>
+        </div>
+
+        <div class="films-feature-grid">
+          <article class="film-card">
+            <div class="film-stage film-stage-wide">
+              <video
+                class="film-video"
+                src="./assets/videos/reel-2-cutout-edit.mp4#t=0.2"
+                preload="metadata"
+                playsinline
+              ></video>
+              <button type="button" class="film-play-overlay" aria-label="Play Ace It. Editorial Cutout film with sound">
+                <span class="film-play-glyph" aria-hidden="true"></span>
+                <span>Play film (0:15)</span>
+              </button>
+            </div>
+            <div class="film-meta">
+              <h3>Ace It. Editorial Cutout</h3>
+              <p>Paper-cutout campaign starring Pooja with playing-card, goldfish aquarium, and seasonal nail art.</p>
+            </div>
+          </article>
+
+          <article class="film-card">
+            <div class="film-stage film-stage-classic">
+              <video
+                class="film-video"
+                src="./assets/videos/reel-1-monolith.mp4"
+                poster="./assets/images/look-aquarium-goldfish.jpg"
+                preload="metadata"
+                playsinline
+              ></video>
+              <button type="button" class="film-play-overlay" aria-label="Play Monolith Studio Cut film with sound">
+                <span class="film-play-glyph" aria-hidden="true"></span>
+                <span>Play film (0:16)</span>
+              </button>
+            </div>
+            <div class="film-meta">
+              <h3>Monolith Studio Cut</h3>
+              <p>Monochrome and neon underground studio film featuring macro nail details and our line-art logo reveal.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="films-reels-grid">
+          <article class="film-card">
+            <div class="film-stage film-stage-vertical">
+              <video
+                class="film-video"
+                src="./assets/videos/reel-5-campaign.mp4#t=1.2"
+                preload="metadata"
+                playsinline
+              ></video>
+              <button type="button" class="film-play-overlay" aria-label="Play Chrome or Glazed reel with sound">
+                <span class="film-play-glyph" aria-hidden="true"></span>
+                <span>Play reel (0:20)</span>
+              </button>
+            </div>
+            <div class="film-meta">
+              <h3>Chrome or Glazed?</h3>
+              <p>Full mirror metallic chrome compared side by side with sheer pearly glaze in coastal sunlight.</p>
+            </div>
+          </article>
+
+          <article class="film-card">
+            <div class="film-stage film-stage-vertical">
+              <video
+                class="film-video"
+                src="./assets/videos/reel-6-campaign.mp4#t=0.8"
+                preload="metadata"
+                playsinline
+              ></video>
+              <button type="button" class="film-play-overlay" aria-label="Play The Glazed Shine Close-Up reel with sound">
+                <span class="film-play-glyph" aria-hidden="true"></span>
+                <span>Play reel (0:20)</span>
+              </button>
+            </div>
+            <div class="film-meta">
+              <h3>The Glazed Shine Close-Up</h3>
+              <p>Natural daylight close-up of our sheer milky base and pearl finish catching every angle of light.</p>
+            </div>
+          </article>
+
+          <article class="film-card">
+            <div class="film-stage film-stage-vertical">
+              <video
+                class="film-video"
+                src="./assets/videos/reel-3-editorial.mp4#t=5.2"
+                preload="metadata"
+                playsinline
+              ></video>
+              <button type="button" class="film-play-overlay" aria-label="Play Made to Shine Colour Pop reel with sound">
+                <span class="film-play-glyph" aria-hidden="true"></span>
+                <span>Play reel (0:14)</span>
+              </button>
+            </div>
+            <div class="film-meta">
+              <h3>Made to Shine Colour Pop</h3>
+              <p>Playful rapid-cut colour reel featuring bold pink crackle, lemon crackle, and polka-dot statement sets.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Service Prices & Live Estimator (Crisp Gallery Light) -->
+    <section class="section section-light" id="menu" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <h2 id="menu-heading">Service prices for our Mellieħa home studio</h2>
+          <p class="section-intro">
+            First-visit offer applies to the first 15 new clients on gel manicures. Extras are charged separately. Select your treatment below to preview your total before messaging Pooja.
+          </p>
+        </div>
+
+        <div class="rate-switcher" role="tablist" aria-label="Pricing tier">
+          <button type="button" role="tab" aria-selected="true" class="rate-tab is-active" data-rate="launch">
+            First-visit offer (first 15 clients)
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="rate-tab" data-rate="regular">
+            Regular studio prices
+          </button>
+        </div>
+
+        <div class="menu-layout">
+          <div class="menu-services" role="radiogroup" aria-labelledby="menu-heading">
+            <div class="menu-group-header">
+              <span>Gel manicures</span>
+              <span class="menu-col-labels" aria-hidden="true">
+                <span>Launch</span>
+                <span>Regular</span>
+              </span>
+            </div>
+
+            <label class="service-row is-selected" data-service-row="strengthening-gel">
+              <input type="radio" name="base-service" value="strengthening-gel" checked>
+              <span class="service-radio-dot" aria-hidden="true"></span>
+              <span class="service-details">
+                <span class="service-top">
+                  <span class="service-name">Strengthening gel manicure</span>
+                  <span class="service-price-pair">
+                    <span class="price-launch" data-price-launch="strengthening-gel">€21</span>
+                    <span class="price-regular" data-price-regular="strengthening-gel">€25</span>
+                  </span>
+                </span>
+                <span class="service-desc">
+                  Fibre base and one colour on natural nails. Added structure to help natural nails grow cleanly without bending or chipping.
+                </span>
+                <span class="service-duration">75 min · First-visit offer eligible</span>
+              </span>
+            </label>
+
+            <label class="service-row" data-service-row="gel-polish">
+              <input type="radio" name="base-service" value="gel-polish">
+              <span class="service-radio-dot" aria-hidden="true"></span>
+              <span class="service-details">
+                <span class="service-top">
+                  <span class="service-name">Gel polish manicure</span>
+                  <span class="service-price-pair">
+                    <span class="price-launch" data-price-launch="gel-polish">€16</span>
+                    <span class="price-regular" data-price-regular="gel-polish">€20</span>
+                  </span>
+                </span>
+                <span class="service-desc">
+                  Shaping, cuticle prep, and one glossy gel colour on natural nails.
+                </span>
+                <span class="service-duration">60 min · First-visit offer eligible</span>
+              </span>
+            </label>
+
+            <div class="menu-group-header menu-group-header-spaced">
+              <span>Manicure &amp; removal</span>
+              <span class="menu-col-labels" aria-hidden="true">
+                <span>Price</span>
+              </span>
+            </div>
+
+            <label class="service-row" data-service-row="basic-manicure">
+              <input type="radio" name="base-service" value="basic-manicure">
+              <span class="service-radio-dot" aria-hidden="true"></span>
+              <span class="service-details">
+                <span class="service-top">
+                  <span class="service-name">Basic manicure, no polish</span>
+                  <span class="service-price">€12</span>
+                </span>
+                <span class="service-desc">
+                  Clean nail shaping, gentle cuticle care, natural buffing, and nourishing cuticle oil.
+                </span>
+                <span class="service-duration">40 min · Natural care</span>
+              </span>
+            </label>
+
+            <label class="service-row" data-service-row="removal-only">
+              <input type="radio" name="base-service" value="removal-only">
+              <span class="service-radio-dot" aria-hidden="true"></span>
+              <span class="service-details">
+                <span class="service-top">
+                  <span class="service-name">Soak-off gel polish removal only</span>
+                  <span class="service-price">€10</span>
+                </span>
+                <span class="service-desc">
+                  Gentle standalone soak-off removal, nail tidy, and conditioning oil finish.
+                </span>
+                <span class="service-duration">30 min · Standalone removal</span>
+              </span>
+            </label>
+          </div>
+
+          <aside class="estimator-panel" aria-label="Extras and session estimator">
+            <div class="estimator-block">
+              <h3>Extras</h3>
+              <p class="estimator-note">Extras are charged separately and calculated instantly with your manicure.</p>
+
+              <div class="addon-list">
+                <label class="addon-toggle" id="addon-removal-wrap">
+                  <span class="addon-info">
+                    <span class="addon-name">Soak-off removal with a fresh set</span>
+                    <span class="addon-price">+€5</span>
+                  </span>
+                  <input type="checkbox" id="addon-removal" data-addon="removal">
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+
+                <label class="addon-toggle" id="addon-french-wrap">
+                  <span class="addon-info">
+                    <span class="addon-name">Classic French tips</span>
+                    <span class="addon-price">+€4</span>
+                  </span>
+                  <input type="checkbox" id="addon-french" data-addon="french">
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+
+                <label class="addon-toggle" id="addon-art-wrap">
+                  <span class="addon-info">
+                    <span class="addon-name">Simple nail art on two accent nails</span>
+                    <span class="addon-price">+€3</span>
+                  </span>
+                  <input type="checkbox" id="addon-art" data-addon="art">
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="estimator-summary" aria-live="polite">
+              <div class="summary-row">
+                <span class="summary-label">Pricing tier</span>
+                <span class="summary-value" id="est-rate-label">First-visit offer</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Selected service</span>
+                <span class="summary-value" id="est-service-name">Strengthening gel manicure</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Estimated chair time</span>
+                <span class="summary-value" id="est-duration">75 min</span>
+              </div>
+              <div class="summary-row summary-total-row">
+                <span class="summary-label">Estimated total</span>
+                <span class="summary-total" id="est-total">€21</span>
+              </div>
+
+              <div class="estimator-actions">
+                <a href="#booking" class="btn-primary btn-full" id="reserve-set-btn">Reserve this set</a>
+                <button type="button" class="text-action" id="print-menu-btn">Print service price list (PDF)</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The Private Studio Standard -->
+    <section class="section section-stone" id="studio" aria-labelledby="studio-heading">
+      <div class="container">
+        <div class="studio-split">
+          <div class="studio-media-stack">
+            <figure class="studio-portrait">
+              <img
+                src="./assets/images/pooja-portrait.jpg"
+                alt="Puja Gyaba Lama, founder of Glaze and Gloss by Pooja, showcasing sheer milky-pearl glazed almond nails"
+                width="1408"
+                height="1056"
+                loading="lazy"
+              >
+              <figcaption class="studio-caption">Puja Gyaba Lama · Founder &amp; nail artist, Mellieħa</figcaption>
+            </figure>
+
+            <div class="studio-secondary-row">
+              <figure class="studio-figure">
+                <img
+                  src="./assets/images/studio-atelier.jpg"
+                  alt="Sunlit private home nail studio in Mellieħa, Malta with a white manicure table, sterile steel tools, gel bottles, and limestone wall"
+                  width="1500"
+                  height="1000"
+                  loading="lazy"
+                >
+              </figure>
+              <div class="studio-crest">
+                <img
+                  src="./assets/images/logo-glaze-gloss.png"
+                  alt="Glaze and Gloss by Pooja official hand-drawn line art logo"
+                  width="1024"
+                  height="1024"
+                  loading="lazy"
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-copy">
+            <h2 id="studio-heading">One private chair in calm Mediterranean light</h2>
+            <p>
+              Glaze &amp; Gloss by Pooja is an appointment-only home nail studio in Mellieħa, Malta, founded by Puja Gyaba Lama. Every booking takes place in a quiet one-to-one setting focused on clean nail prep and unhurried craft.
+            </p>
+            <p>
+              Whether you visit from Mellieħa, St. Paul's Bay, or Sliema, the standard stays consistent: healthy natural nails, refined cuticles, and glossy colour that lasts.
+            </p>
+
+            <ul class="standards-list">
+              <li>
+                <h3>Single-use disposables and sterilized steel</h3>
+                <p>A fresh nail file, buffer block, disposable desk mat, and black nitrile gloves are prepared for every client, paired with thorough tool sterilization between appointments.</p>
+              </li>
+              <li>
+                <h3>Fibre-base reinforcement for natural nails</h3>
+                <p>Our strengthening gel manicure layers a flexible fibre base beneath your colour so natural nails stay resilient and grow smoothly without heavy bulk.</p>
+              </li>
+              <li>
+                <h3>Gentle soak-off removal that protects your nail plate</h3>
+                <p>Add soak-off removal with a fresh set for +€5, or book a standalone soak-off removal for €10 whenever you want to return to bare, conditioned natural nails.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Direct Booking Request & Client Care -->
+    <section class="section section-light" id="booking" aria-labelledby="booking-heading">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <h2 id="booking-heading">Message Pooja to book your appointment</h2>
+          <p class="section-intro">
+            By appointment only in Mellieħa. Fill in your preferences below to open a pre-filled WhatsApp booking message, or copy it for Instagram DM and Facebook Messenger. Exact studio directions are shared on confirmation.
+          </p>
+        </div>
+
+        <div class="booking-grid">
+          <form class="booking-form" id="booking-form" novalidate>
+            <div class="form-row-two">
+              <div class="field">
+                <label for="client-name">Your name</label>
+                <input type="text" id="client-name" name="name" placeholder="Elena Borg" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="preferred-slot">Preferred day &amp; time window</label>
+                <select id="preferred-slot" name="slot">
+                  <option value="Weekday morning (09:00 - 12:30)">Weekday morning (09:00 - 12:30)</option>
+                  <option value="Weekday afternoon (13:00 - 17:30)">Weekday afternoon (13:00 - 17:30)</option>
+                  <option value="Weekday evening (18:00 - 20:30)">Weekday evening (18:00 - 20:30)</option>
+                  <option value="Saturday morning (09:00 - 13:00)">Saturday morning (09:00 - 13:00)</option>
+                  <option value="Saturday afternoon (13:30 - 17:30)">Saturday afternoon (13:30 - 17:30)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="current-nails">Current nail state</label>
+              <select id="current-nails" name="currentNails">
+                <option value="bare">Bare natural nails (ready to prep)</option>
+                <option value="soakoff">Wearing gel polish (include +€5 soak-off with fresh set)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="design-notes">Colour, shape, or accent art notes</label>
+              <textarea id="design-notes" name="notes" rows="3" placeholder="Short almond shape, milky sheer colour, classic French tips, or accent nail idea. Please note any gel sensitivities."></textarea>
+            </div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn-primary">Book on WhatsApp</button>
+              <span class="form-hint" id="form-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <aside class="booking-brief" aria-label="Booking summary and studio care">
+            <div class="brief-box">
+              <div class="brief-host">
+                <img
+                  src="./assets/images/pooja-portrait.jpg"
+                  alt="Puja Gyaba Lama"
+                  width="112"
+                  height="112"
+                  loading="lazy"
+                >
+                <div>
+                  <h3>Your session brief</h3>
+                  <p class="brief-host-sub">Direct appointment with Pooja · Mellieħa</p>
+                </div>
+              </div>
+              <dl class="brief-list">
+                <div class="brief-item">
+                  <dt>Rate</dt>
+                  <dd id="brief-rate">First-visit offer</dd>
+                </div>
+                <div class="brief-item">
+                  <dt>Service</dt>
+                  <dd id="brief-service">Strengthening gel manicure</dd>
+                </div>
+                <div class="brief-item">
+                  <dt>Extras</dt>
+                  <dd id="brief-addons">None selected</dd>
+                </div>
+                <div class="brief-item brief-item-total">
+                  <dt>Estimated total</dt>
+                  <dd id="brief-total">€21 (75 min)</dd>
+                </div>
+              </dl>
+
+              <div class="brief-message-wrap" id="brief-message-wrap" hidden>
+                <label class="brief-message-label" for="generated-message">Ready-to-send message</label>
+                <textarea id="generated-message" class="brief-message" rows="6" readonly></textarea>
+                <div class="brief-send-links">
+                  <a href="https://wa.me/3567710677" target="_blank" rel="noopener noreferrer" class="text-action text-action-light" id="whatsapp-send-link">Open WhatsApp</a>
+                  <button type="button" class="text-action text-action-light" id="copy-message-btn">Copy message</button>
+                  <a href="https://www.instagram.com/pujagyaba/" target="_blank" rel="noopener noreferrer" class="text-action text-action-light">Instagram DM</a>
+                  <a href="https://www.facebook.com/profile.php?id=100046802893530" target="_blank" rel="noopener noreferrer" class="text-action text-action-light">Facebook</a>
+                </div>
+              </div>
+
+              <div class="brief-direct-links" id="brief-direct-links">
+                <a href="https://wa.me/3567710677" target="_blank" rel="noopener noreferrer" class="text-action text-action-light" id="brief-whatsapp-direct">WhatsApp directly</a>
+                <a href="#menu" class="text-action text-action-light">Adjust service</a>
+                <a href="https://www.instagram.com/pujagyaba/" target="_blank" rel="noopener noreferrer" class="text-action text-action-light">Instagram DM</a>
+              </div>
+            </div>
+
+            <div class="care-accordions">
+              <details>
+                <summary>First-visit offer details</summary>
+                <p>Launch pricing (€16 gel polish manicure and €21 strengthening gel manicure) is reserved for the first 15 new clients. Extras such as French tips, accent art, and soak-off removal are charged separately.</p>
+              </details>
+              <details>
+                <summary>Nail health &amp; contraindications</summary>
+                <p>For your safety, gel cannot be applied over open cuts around the nail fold, active fungal or bacterial nail infections, or severely lifted nail plates. Please mention any known gel sensitivities when booking.</p>
+              </details>
+              <details>
+                <summary>Rescheduling courtesy</summary>
+                <p>Because each appointment reserves a dedicated one-to-one studio slot, please give at least 24 hours notice if you need to reschedule. <a href="./care.html" class="text-action">Read full aftercare &amp; studio policies</a></p>
+              </details>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand-wordmark">
+          <span class="brand-main">Glaze &amp; Gloss</span>
+          <span class="brand-sub">by Pooja</span>
+        </a>
+        <p class="footer-location">Home Nail Studio, Mellieħa, Malta · By appointment only</p>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="#lookbook">Signature lookbook</a></li>
+            <li><a href="#films">Campaign films</a></li>
+            <li><a href="#menu">Service prices</a></li>
+            <li><a href="#studio">Hygiene &amp; craft</a></li>
+            <li><a href="./care.html">Aftercare &amp; policies</a></li>
+            <li><a href="#booking">Book an appointment</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Connect with Pooja</h3>
+          <ul>
+            <li><a href="https://wa.me/3567710677" target="_blank" rel="noopener noreferrer">WhatsApp (+356 7710677)</a></li>
+            <li><a href="https://www.instagram.com/pujagyaba/" target="_blank" rel="noopener noreferrer">Instagram (@pujagyaba)</a></li>
+            <li><a href="https://www.tiktok.com/@pujagyabalama?lang=en" target="_blank" rel="noopener noreferrer">TikTok (@pujagyabalama)</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=100046802893530" target="_blank" rel="noopener noreferrer">Facebook (Puja Gyaba Lama)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Glaze &amp; Gloss by Pooja. Home Nail Studio, Mellieħa, Malta.</p>
+    </div>
+  </footer>
+
+  <!-- Editorial Lightbox Dialog -->
+  <dialog class="lightbox" id="look-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close lookbook preview">&times;</button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox-info">
+        <h2 id="lightbox-title"></h2>
+        <p id="lightbox-desc"></p>
+        <p class="lightbox-spec" id="lightbox-spec"></p>
+        <button type="button" class="btn-primary" id="lightbox-select-btn">Request this look</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
