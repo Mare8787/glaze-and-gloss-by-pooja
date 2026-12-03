@@ -2,7 +2,7 @@
   'use strict';
 
   // Single place to update WhatsApp booking number when switching to Pooja's live line
-  const STUDIO_WHATSAPP_NUMBER = '3567710677';
+  const STUDIO_WHATSAPP_NUMBER = '35677106777';
 
   const buildWhatsAppUrl = (text) =>
     `https://wa.me/${STUDIO_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;

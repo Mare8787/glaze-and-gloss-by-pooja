@@ -7,7 +7,7 @@ Private home nail studio website for **Puja Gyaba Lama** in **Mellieħa, Malta**
 - `care.html`: Aftercare, appointment preparation, hygiene & contraindications, and studio booking policies.
 
 ## Switching WhatsApp Number for Go-Live
-Update `3567710677` in:
+Update `35677106777` in:
 - `app.js` (`STUDIO_WHATSAPP_NUMBER`)
 - `index.html` (footer WhatsApp link and booking fallback links)
 - `care.html` (WhatsApp CTA and footer link)
