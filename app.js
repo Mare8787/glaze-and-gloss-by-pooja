@@ -73,24 +73,67 @@
     }
   };
 
+  const FINISHES = {
+    milky: {
+      name: 'Sheer Milky Glaze',
+      suggestsFrench: false
+    },
+    pearl: {
+      name: 'Pearl Glazed Chrome',
+      suggestsFrench: false
+    },
+    cherry: {
+      name: 'Cherry Lacquer',
+      suggestsFrench: false
+    },
+    french: {
+      name: 'Classic French Tip',
+      suggestsFrench: true
+    },
+    espresso: {
+      name: 'Espresso Obsidian',
+      suggestsFrench: false
+    }
+  };
+
   const state = {
     pricingMode: 'launch',
     serviceId: 'strengthening-gel',
+    finishId: 'milky',
     removal: false,
     french: false,
     art: false,
     activeLookId: null
   };
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    document.documentElement.classList.add('has-motion');
+  }
+
   // DOM References
   const header = document.getElementById('site-header');
+  const scrollProgress = document.getElementById('scroll-progress');
+  const heroMediaImg = document.querySelector('.hero-media img');
   const menuToggle = document.getElementById('menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
   const tabButtons = document.querySelectorAll('[data-filter]');
   const lookItems = document.querySelectorAll('.look-item');
+  const lookFrames = document.querySelectorAll('.look-frame');
   const rateTabs = document.querySelectorAll('[data-rate]');
   const serviceRows = document.querySelectorAll('[data-service-row]');
   const serviceRadios = document.querySelectorAll('input[name="base-service"]');
+
+  // Finish Visualizer DOM
+  const finishStudio = document.getElementById('finish-studio');
+  const finishActiveName = document.getElementById('finish-active-name');
+  const nailStage = document.getElementById('nail-stage');
+  const swatchOptions = document.querySelectorAll('[data-swatch]');
+  const finishRadios = document.querySelectorAll('input[name="nail-finish"]');
+
+  // Animated Crest DOM
+  const logoRevealVideo = document.getElementById('logo-reveal-video');
+  const crestReplayBtn = document.getElementById('crest-replay-btn');
 
   const addonRemovalWrap = document.getElementById('addon-removal-wrap');
   const addonFrenchWrap = document.getElementById('addon-french-wrap');
@@ -114,6 +157,7 @@
   const formFeedback = document.getElementById('form-feedback');
   const briefRate = document.getElementById('brief-rate');
   const briefService = document.getElementById('brief-service');
+  const briefFinish = document.getElementById('brief-finish');
   const briefAddons = document.getElementById('brief-addons');
   const briefTotal = document.getElementById('brief-total');
   const briefMessageWrap = document.getElementById('brief-message-wrap');
@@ -132,16 +176,102 @@
   const lightboxSpec = document.getElementById('lightbox-spec');
   const lightboxSelectBtn = document.getElementById('lightbox-select-btn');
 
-  // 1. Header Scroll Separation
-  const updateHeaderState = () => {
-    if (window.scrollY > 12) {
+  // 1. Header Scroll Separation, Progress Hairline & Hero Parallax
+  let scrollTicking = false;
+  const updateScrollEffects = () => {
+    scrollTicking = false;
+    const y = window.scrollY;
+
+    if (y > 12) {
       header.classList.add('is-scrolled');
     } else {
       header.classList.remove('is-scrolled');
     }
+
+    if (scrollProgress) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, y / maxScroll));
+      scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    if (heroMediaImg && !prefersReducedMotion && y < window.innerHeight * 1.25) {
+      const offsetY = Math.min(68, y * 0.14);
+      const scale = 1.04 + Math.min(0.04, (y / Math.max(1, window.innerHeight)) * 0.04);
+      heroMediaImg.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+    }
   };
-  updateHeaderState();
-  window.addEventListener('scroll', updateHeaderState, { passive: true });
+
+  updateScrollEffects();
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateScrollEffects);
+      }
+    },
+    { passive: true }
+  );
+
+  // 1B. Editorial Curtain Reveals (IntersectionObserver)
+  const revealTargets = document.querySelectorAll('.look-frame, .film-stage, .studio-portrait, .studio-figure');
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    revealTargets.forEach((el) => el.classList.add('reveal-media'));
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
+    );
+
+    revealTargets.forEach((el) => revealObserver.observe(el));
+  }
+
+  // 1C. Live Liquid-Gloss Specular Sheen on Lookbook Frames
+  if (!prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
+    lookFrames.forEach((frame) => {
+      frame.addEventListener('pointermove', (event) => {
+        const rect = frame.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
+        const y = ((event.clientY - rect.top) / rect.height) * 100;
+        frame.style.setProperty('--mx', `${x.toFixed(1)}%`);
+        frame.style.setProperty('--my', `${y.toFixed(1)}%`);
+      });
+    });
+  }
+
+  // 1D. Scroll-Triggered Animated Hand-Drawn Logo Signature
+  if (logoRevealVideo && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    let crestPlayedOnce = false;
+    const crestObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !crestPlayedOnce) {
+            crestPlayedOnce = true;
+            logoRevealVideo.currentTime = 0;
+            const p = logoRevealVideo.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    crestObserver.observe(logoRevealVideo);
+  }
+
+  if (crestReplayBtn && logoRevealVideo) {
+    crestReplayBtn.addEventListener('click', () => {
+      logoRevealVideo.currentTime = 0;
+      const p = logoRevealVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    });
+  }
 
   // Mobile Menu Toggle
   menuToggle.addEventListener('click', () => {
@@ -174,14 +304,17 @@
     });
   });
 
-  // 2B. Campaign Films Playback (single active reel, starts from 0:00 with sound)
+  // 2B. Campaign Films Playback (silent hover motion preview + click plays from 0:00 with sound)
   const filmStages = document.querySelectorAll('.film-stage');
   const allFilmVideos = document.querySelectorAll('.film-video');
+  const canHoverPreview = !prefersReducedMotion && window.matchMedia('(hover: hover)').matches;
 
   filmStages.forEach((stage) => {
     const video = stage.querySelector('.film-video');
     const overlay = stage.querySelector('.film-play-overlay');
     if (!video || !overlay) return;
+
+    let isFullPlayback = false;
 
     const pauseOthers = () => {
       allFilmVideos.forEach((other) => {
@@ -191,7 +324,25 @@
       });
     };
 
+    if (canHoverPreview) {
+      stage.addEventListener('pointerenter', () => {
+        if (isFullPlayback) return;
+        stage.classList.add('is-previewing');
+        video.muted = true;
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      });
+
+      stage.addEventListener('pointerleave', () => {
+        if (isFullPlayback) return;
+        stage.classList.remove('is-previewing');
+        video.pause();
+      });
+    }
+
     overlay.addEventListener('click', () => {
+      isFullPlayback = true;
+      stage.classList.remove('is-previewing');
       pauseOthers();
       video.controls = true;
       video.currentTime = 0;
@@ -203,20 +354,56 @@
     });
 
     video.addEventListener('play', () => {
+      if (!isFullPlayback) return;
       pauseOthers();
       video.controls = true;
       stage.classList.add('is-playing');
     });
 
     video.addEventListener('pause', () => {
+      if (!isFullPlayback) return;
       if (video.ended || video.currentTime < 0.05) {
+        isFullPlayback = false;
+        video.controls = false;
         stage.classList.remove('is-playing');
       }
     });
 
     video.addEventListener('ended', () => {
+      isFullPlayback = false;
       video.controls = false;
       stage.classList.remove('is-playing');
+    });
+  });
+
+  // 2C. Interactive Finish Studio Specular Light Glide
+  if (nailStage && !prefersReducedMotion) {
+    nailStage.addEventListener('pointermove', (event) => {
+      const rect = nailStage.getBoundingClientRect();
+      const relX = (event.clientX - rect.left) / rect.width;
+      const relY = (event.clientY - rect.top) / rect.height;
+      nailStage.style.setProperty('--gx', `${(relX * 100).toFixed(1)}%`);
+      nailStage.style.setProperty('--gy', `${(relY * 100).toFixed(1)}%`);
+      const shift = (relX - 0.5) * 14;
+      nailStage.style.setProperty('--gloss-shift', `${shift.toFixed(1)}px`);
+    });
+
+    nailStage.addEventListener('pointerleave', () => {
+      nailStage.style.setProperty('--gx', '52%');
+      nailStage.style.setProperty('--gy', '28%');
+      nailStage.style.setProperty('--gloss-shift', '0px');
+    });
+  }
+
+  finishRadios.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (!radio.checked) return;
+      state.finishId = radio.value;
+      const fin = FINISHES[state.finishId];
+      if (fin && fin.suggestsFrench && SERVICES[state.serviceId].allowsFreshSetExtras) {
+        state.french = true;
+      }
+      syncUI();
     });
   });
 
@@ -302,6 +489,20 @@
 
     currentNailsInput.value = state.removal ? 'soakoff' : 'bare';
 
+    const activeFinish = FINISHES[state.finishId] || FINISHES.milky;
+    if (finishStudio) {
+      finishStudio.dataset.finish = state.finishId;
+    }
+    if (finishActiveName) {
+      finishActiveName.textContent = activeFinish.name;
+    }
+    swatchOptions.forEach((opt) => {
+      const isSelected = opt.dataset.swatch === state.finishId;
+      opt.classList.toggle('is-active', isSelected);
+      const radio = opt.querySelector('input[type="radio"]');
+      if (radio) radio.checked = isSelected;
+    });
+
     estRateLabel.textContent = calc.rateText;
     estServiceName.textContent = calc.service.name;
     estDuration.textContent = `${calc.duration} min`;
@@ -309,6 +510,9 @@
 
     briefRate.textContent = calc.rateText;
     briefService.textContent = calc.service.name;
+    if (briefFinish) {
+      briefFinish.textContent = activeFinish.name;
+    }
     briefAddons.textContent = calc.extrasText;
     briefTotal.textContent = `€${calc.total} (${calc.duration} min)`;
 
@@ -317,6 +521,7 @@
         'Hi Pooja, I would love to book an appointment at Glaze & Gloss:',
         `Rate: ${calc.rateText}`,
         `Service: ${calc.service.name}`,
+        `Finish vibe: ${activeFinish.name}`,
         `Extras: ${calc.extrasText}`,
         `Estimated total: €${calc.total} (${calc.duration} min)`
       ];
@@ -425,6 +630,7 @@
     }
 
     const calc = computeTotals();
+    const activeFinish = FINISHES[state.finishId] || FINISHES.milky;
     const slot = preferredSlotInput.value;
     const notes = designNotesInput.value.trim() || 'Open to Pooja recommendation at the table.';
 
@@ -433,6 +639,7 @@
       `Name: ${clientName}`,
       `Rate: ${calc.rateText}`,
       `Service: ${calc.service.name}`,
+      `Finish vibe: ${activeFinish.name}`,
       `Extras: ${calc.extrasText}`,
       `Preferred window: ${slot}`,
       `Estimated total: €${calc.total} (${calc.duration} min)`,

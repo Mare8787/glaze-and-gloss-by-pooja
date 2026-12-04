@@ -14,6 +14,7 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" id="site-header">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <div class="header-inner">
       <a href="#top" class="brand-wordmark" aria-label="Glaze and Gloss by Pooja home">
         <span class="brand-main">Glaze &amp; Gloss</span>
@@ -66,7 +67,10 @@
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="hero-content">
-        <h1 class="hero-title">Glaze &amp; Gloss</h1>
+        <h1 class="hero-title">
+          <span class="hero-line-mask"><span class="hero-line">Glaze &amp;</span></span>
+          <span class="hero-line-mask"><span class="hero-line">Gloss</span></span>
+        </h1>
         <p class="hero-copy">
           Gel polish manicures, fibre-base strengthening sets, and hand-painted accent art by Pooja in a private Mellieħa home studio.
         </p>
@@ -387,7 +391,60 @@
             </label>
           </div>
 
-          <aside class="estimator-panel" aria-label="Extras and session estimator">
+          <aside class="estimator-panel" aria-label="Finish preview, extras, and session estimator">
+            <div class="finish-studio" id="finish-studio" data-finish="milky">
+              <div class="finish-studio-head">
+                <h3>Preview a studio finish</h3>
+                <span class="finish-active-name" id="finish-active-name">Sheer Milky Glaze</span>
+              </div>
+
+              <div class="nail-stage" id="nail-stage" aria-hidden="true">
+                <div class="nail-specular-ambient"></div>
+                <div class="nail-trio">
+                  <div class="nail-sculpture nail-sculpture-sm">
+                    <span class="nail-french-tip"></span>
+                    <span class="nail-gloss-bar"></span>
+                  </div>
+                  <div class="nail-sculpture nail-sculpture-lg">
+                    <span class="nail-french-tip"></span>
+                    <span class="nail-gloss-bar"></span>
+                  </div>
+                  <div class="nail-sculpture nail-sculpture-md">
+                    <span class="nail-french-tip"></span>
+                    <span class="nail-gloss-bar"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swatch-group" role="radiogroup" aria-label="Choose a nail finish preview">
+                <label class="swatch-option is-active" data-swatch="milky">
+                  <input type="radio" name="nail-finish" value="milky" checked>
+                  <span class="swatch-dot swatch-milky" aria-hidden="true"></span>
+                  <span class="sr-only">Sheer Milky Glaze</span>
+                </label>
+                <label class="swatch-option" data-swatch="pearl">
+                  <input type="radio" name="nail-finish" value="pearl">
+                  <span class="swatch-dot swatch-pearl" aria-hidden="true"></span>
+                  <span class="sr-only">Pearl Glazed Chrome</span>
+                </label>
+                <label class="swatch-option" data-swatch="cherry">
+                  <input type="radio" name="nail-finish" value="cherry">
+                  <span class="swatch-dot swatch-cherry" aria-hidden="true"></span>
+                  <span class="sr-only">Cherry Lacquer</span>
+                </label>
+                <label class="swatch-option" data-swatch="french">
+                  <input type="radio" name="nail-finish" value="french">
+                  <span class="swatch-dot swatch-french" aria-hidden="true"></span>
+                  <span class="sr-only">Classic French Tip</span>
+                </label>
+                <label class="swatch-option" data-swatch="espresso">
+                  <input type="radio" name="nail-finish" value="espresso">
+                  <span class="swatch-dot swatch-espresso" aria-hidden="true"></span>
+                  <span class="sr-only">Espresso Obsidian</span>
+                </label>
+              </div>
+            </div>
+
             <div class="estimator-block">
               <h3>Extras</h3>
               <p class="estimator-note">Extras are charged separately and calculated instantly with your manicure.</p>
@@ -477,13 +534,17 @@
                 >
               </figure>
               <div class="studio-crest">
-                <img
-                  src="./assets/images/logo-glaze-gloss.png"
-                  alt="Glaze and Gloss by Pooja official hand-drawn line art logo"
-                  width="1024"
-                  height="1024"
-                  loading="lazy"
-                >
+                <button type="button" class="crest-replay-btn" id="crest-replay-btn" aria-label="Replay Glaze and Gloss by Pooja animated logo signature">
+                  <video
+                    class="logo-reveal-video"
+                    id="logo-reveal-video"
+                    src="./assets/videos/logo-reveal.mp4"
+                    poster="./assets/images/logo-glaze-gloss.png"
+                    muted
+                    playsinline
+                    preload="metadata"
+                  ></video>
+                </button>
               </div>
             </div>
           </div>
@@ -587,6 +648,10 @@
                 <div class="brief-item">
                   <dt>Service</dt>
                   <dd id="brief-service">Strengthening gel manicure</dd>
+                </div>
+                <div class="brief-item">
+                  <dt>Finish vibe</dt>
+                  <dd id="brief-finish">Sheer Milky Glaze</dd>
                 </div>
                 <div class="brief-item">
                   <dt>Extras</dt>
