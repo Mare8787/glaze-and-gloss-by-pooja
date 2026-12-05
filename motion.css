@@ -1,0 +1,397 @@
+/* ==========================================================================
+   Glaze & Gloss — Motion Layer
+   Every effect is progressive enhancement: it only runs under html.has-motion
+   (set by app.js when the visitor has not asked for reduced motion).
+   ========================================================================== */
+
+:root {
+  --blush: #F7C6D0;
+  --champagne: #E9D3A8;
+}
+
+/* 1. Hero title: a slow liquid-gloss highlight sweeps across the letters */
+html.has-motion .hero-line {
+  background: linear-gradient(
+    105deg,
+    #F9F8FA 0%,
+    #F9F8FA 42%,
+    #FFFFFF 46%,
+    var(--blush) 49%,
+    var(--champagne) 51%,
+    #FFFFFF 54%,
+    #F9F8FA 58%,
+    #F9F8FA 100%
+  );
+  background-size: 260% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    heroLineReveal 760ms var(--ease-out) both,
+    heroGlossSweep 7.5s var(--ease-out) 1.2s infinite;
+}
+
+html.has-motion .hero-line-mask:nth-child(2) .hero-line {
+  animation-delay: 110ms, 1.45s;
+}
+
+@keyframes heroGlossSweep {
+  0% { background-position: 120% 0; }
+  38%, 100% { background-position: -40% 0; }
+}
+
+/* Scroll cue: a single drop of gloss running down a hairline */
+.hero-scroll-cue {
+  position: absolute;
+  z-index: 2;
+  right: var(--gutter);
+  bottom: clamp(2rem, 6vh, 3.5rem);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgba(249, 248, 250, 0.7);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.hero-scroll-cue:hover {
+  color: var(--ink-light);
+}
+
+.cue-track {
+  position: relative;
+  width: 1px;
+  height: 64px;
+  background: rgba(249, 248, 250, 0.22);
+  overflow: hidden;
+}
+
+.cue-drop {
+  position: absolute;
+  left: -2px;
+  top: -14px;
+  width: 5px;
+  height: 14px;
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  background: linear-gradient(180deg, var(--blush), var(--accent-on-dark));
+}
+
+html.has-motion .cue-drop {
+  animation: cueDrip 2.2s cubic-bezier(0.55, 0, 0.35, 1) 1.6s infinite;
+}
+
+@keyframes cueDrip {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(80px); opacity: 0; }
+}
+
+@media (min-width: 760px) {
+  .hero-scroll-cue { display: flex; }
+}
+
+/* 2. Service ribbon marquee between hero and lookbook */
+.ribbon {
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  background: var(--accent);
+  color: var(--ink-light);
+  border-block: 1px solid rgba(255, 255, 255, 0.08);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.ribbon-track {
+  display: flex;
+  width: max-content;
+}
+
+.ribbon-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0.95rem 0;
+  list-style: none;
+}
+
+.ribbon-group li {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding-right: 1.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.ribbon-group li::after {
+  content: '';
+  width: 10px;
+  height: 18px;
+  border-radius: 52% 52% 24% 24% / 68% 68% 22% 22%;
+  background: linear-gradient(170deg, #FFFFFF 0%, var(--blush) 55%, var(--champagne) 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  transform: rotate(14deg);
+}
+
+html.has-motion .ribbon-track {
+  animation: ribbonScroll 38s linear infinite;
+}
+
+@keyframes ribbonScroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* 3. Section headings rise word by word */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split-word-inner {
+  display: inline-block;
+}
+
+html.has-motion .split-heading .split-word-inner {
+  transform: translate3d(0, 108%, 0);
+  transition: transform 820ms var(--ease-out);
+  transition-delay: calc(var(--wi, 0) * 55ms);
+}
+
+html.has-motion .split-heading.is-in .split-word-inner {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Intro paragraphs fade up just after their heading */
+html.has-motion .section-head .section-intro {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 700ms var(--ease-out) 260ms, transform 700ms var(--ease-out) 260ms;
+}
+
+html.has-motion .section-head.is-in .section-intro {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 4. Lookbook cards tilt toward the cursor like a hand turning in the light */
+@media (hover: hover) {
+  html.has-motion .look-trigger {
+    perspective: 1100px;
+  }
+
+  html.has-motion .look-frame {
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 520ms var(--ease-out);
+    will-change: transform;
+  }
+
+  html.has-motion .look-frame.is-tilting {
+    transition: transform 120ms linear;
+  }
+}
+
+/* 5. Gloss sweep across primary buttons */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 45%;
+  z-index: -1;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg) translateX(0);
+  pointer-events: none;
+}
+
+html.has-motion .btn-primary:hover::after,
+html.has-motion .btn-primary:focus-visible::after {
+  animation: btnGloss 760ms var(--ease-out);
+}
+
+@keyframes btnGloss {
+  to { transform: skewX(-18deg) translateX(420%); }
+}
+
+/* 6. Finish visualizer: nails take a fresh coat when you pick a colour */
+html.has-motion .nail-trio.is-painting .nail-sculpture {
+  animation: nailCoat 620ms var(--ease-out) both;
+}
+
+html.has-motion .nail-trio.is-painting .nail-sculpture:nth-child(2) { animation-delay: 70ms; }
+html.has-motion .nail-trio.is-painting .nail-sculpture:nth-child(3) { animation-delay: 140ms; }
+
+.nail-sculpture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.75) 45%,
+    transparent 70%
+  );
+  transform: translateY(-110%);
+  pointer-events: none;
+}
+
+html.has-motion .nail-trio.is-painting .nail-sculpture::after {
+  animation: nailBrush 620ms var(--ease-out) both;
+  animation-delay: inherit;
+}
+
+@keyframes nailCoat {
+  0% { translate: 0 0; scale: 1; }
+  35% { translate: 0 -8px; scale: 1.04; }
+  100% { translate: 0 0; scale: 1; }
+}
+
+@keyframes nailBrush {
+  from { transform: translateY(-110%); }
+  to { transform: translateY(110%); }
+}
+
+/* 7. Estimated total ticks over and pulses when the price changes */
+.summary-total {
+  display: inline-block;
+}
+
+html.has-motion .summary-total.is-bumped {
+  animation: totalBump 520ms var(--ease-out);
+}
+
+@keyframes totalBump {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.12); color: var(--accent); }
+  100% { transform: scale(1); }
+}
+
+/* 8. Lightbox opens like a page turning into view */
+html.has-motion .lightbox[open] .lightbox-shell {
+  animation: lightboxIn 520ms var(--ease-out) both;
+}
+
+html.has-motion .lightbox[open] .lightbox-media img {
+  animation: lightboxImg 900ms var(--ease-out) both;
+}
+
+html.has-motion .lightbox[open]::backdrop {
+  animation: backdropIn 360ms ease both;
+}
+
+@keyframes lightboxIn {
+  from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes lightboxImg {
+  from { clip-path: inset(0 0 100% 0); transform: scale(1.08); }
+  to { clip-path: inset(0 0 0 0); transform: scale(1); }
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 9. Floating "Book with Pooja" pill once the hero is out of view */
+.float-book {
+  position: fixed;
+  z-index: 40;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.25rem 0.8rem 0.9rem;
+  border-radius: 999px;
+  background: var(--bg-obsidian);
+  color: var(--ink-light);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  box-shadow: 0 14px 34px rgba(11, 11, 15, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 20px, 0) scale(0.96);
+  transition:
+    opacity 360ms var(--ease-out),
+    transform 460ms var(--ease-out),
+    visibility 0s linear 460ms,
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.float-book.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 360ms var(--ease-out),
+    transform 460ms var(--ease-out),
+    visibility 0s,
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.float-book:hover {
+  background: var(--accent);
+}
+
+.float-book-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #25D366;
+}
+
+html.has-motion .float-book-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #25D366;
+  animation: dotPing 2.4s ease-out infinite;
+}
+
+@keyframes dotPing {
+  0% { transform: scale(1); opacity: 0.7; }
+  70%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+@media print {
+  .ribbon,
+  .float-book,
+  .hero-scroll-cue {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-track { animation: none !important; }
+  .split-word-inner { transform: none !important; }
+}

@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./motion.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -78,7 +79,36 @@
           <a href="#booking" class="btn-primary">Book an appointment</a>
         </div>
       </div>
+
+      <a href="#lookbook" class="hero-scroll-cue" aria-label="Scroll to the lookbook">
+        <span>Scroll</span>
+        <span class="cue-track" aria-hidden="true"><span class="cue-drop"></span></span>
+      </a>
     </section>
+
+    <!-- Service ribbon (decorative marquee; the same services are listed in full below) -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <ul class="ribbon-group">
+          <li>Gel polish manicures</li>
+          <li>Fibre-base strengthening</li>
+          <li>Classic French tips</li>
+          <li>Hand-painted accent art</li>
+          <li>Sheer milky glaze</li>
+          <li>Mellieħa home studio</li>
+          <li>By appointment only</li>
+        </ul>
+        <ul class="ribbon-group">
+          <li>Gel polish manicures</li>
+          <li>Fibre-base strengthening</li>
+          <li>Classic French tips</li>
+          <li>Hand-painted accent art</li>
+          <li>Sheer milky glaze</li>
+          <li>Mellieħa home studio</li>
+          <li>By appointment only</li>
+        </ul>
+      </div>
+    </div>
 
     <!-- Section 2: Signature Lookbook (Obsidian Stage) -->
     <section class="section section-dark" id="lookbook" aria-labelledby="lookbook-heading">
@@ -755,6 +785,12 @@
     </div>
   </dialog>
 
+  <a href="#booking" class="float-book" id="float-book">
+    <span class="float-book-dot" aria-hidden="true"></span>
+    Book with Pooja
+  </a>
+
   <script src="./app.js" defer></script>
+  <script src="./motion.js" defer></script>
 </body>
 </html>
